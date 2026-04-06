@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Collen Shongwe | Premier Transport Hire – Safe. Reliable. Secure.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0c10; color: #f0f2f5; line-height: 1.5; scroll-behavior: smooth; overflow-x: hidden; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* LANDING PAGE */
+    .landing-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 30% 40%, #0f141f, #020304); z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out; }
+    .landing-content { text-align: center; max-width: 700px; padding: 40px; animation: fadeInUp 1s ease-out; }
+    .landing-logo { margin-bottom: 30px; }
+    .landing-logo .logo-name { font-size: 64px; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, #c8a86b); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -1px; }
+    .landing-logo .logo-sub { font-size: 18px; letter-spacing: 6px; color: #c8a86b; text-transform: uppercase; margin-top: 8px; font-weight: 500; }
+    .landing-logo .logo-tagline { font-size: 14px; color: #9aa3b5; font-style: italic; margin-top: 6px; }
+    .landing-title { font-size: 42px; font-weight: 800; margin-bottom: 20px; background: linear-gradient(135deg, #ffffff, #e0bc7c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .landing-text { font-size: 18px; color: #b0b8cc; margin-bottom: 30px; line-height: 1.6; }
+    .enter-btn { background: #c8a86b; border: none; padding: 16px 48px; border-radius: 60px; font-weight: 700; font-size: 18px; cursor: pointer; transition: all 0.3s; color: #0a0c10; display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; box-shadow: 0 10px 25px rgba(200,168,107,0.3); }
+    .enter-btn:hover { background: #e0bc7c; transform: scale(1.05); }
+    .bus-animation { position: absolute; bottom: 15%; left: -300px; animation: driveBus 4s ease-in-out infinite; pointer-events: none; z-index: 10; }
+    .bus-card { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); padding: 12px 28px; border-radius: 60px; display: flex; align-items: center; gap: 18px; border-left: 5px solid #c8a86b; white-space: nowrap; }
+    .bus-card i { font-size: 32px; color: #e6c284; }
+    .bus-card span { font-weight: 700; font-size: 18px; color: white; }
+    @keyframes driveBus { 0% { left: -350px; opacity: 1; } 70% { left: calc(100% + 50px); opacity: 1; } 100% { left: calc(100% + 100px); opacity: 0; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .main-app { opacity: 0; visibility: hidden; transition: opacity 0.6s ease; }
+    .main-app.visible { opacity: 1; visibility: visible; }
+
+    /* NAVBAR */
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; background: rgba(8, 10, 14, 0.92); backdrop-filter: blur(12px); padding: 14px 0; z-index: 1000; border-bottom: 1px solid rgba(200, 168, 107, 0.3); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .logo { display: flex; flex-direction: column; }
+    .logo-name { font-size: 34px; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, #c8a86b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .logo-sub { font-size: 13px; letter-spacing: 4px; color: #c8a86b; text-transform: uppercase; margin-top: 4px; }
+    .logo-tagline { font-size: 11px; color: #888; font-style: italic; margin-top: 3px; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #c8a86b; }
+    .btn-book { border: 1.5px solid #c8a86b; background: transparent; padding: 8px 20px; border-radius: 40px; color: #c8a86b; font-weight: 600; cursor: pointer; }
+
+    /* HERO */
+    .hero { padding-top: 100px; padding-bottom: 60px; background: radial-gradient(circle at 30% 20%, #131820, #050708); }
+    .hero-content { max-width: 1200px; margin: 0 auto; }
+    .hero-content h1 { font-size: 56px; font-weight: 800; margin-bottom: 25px; background: linear-gradient(135deg, #FFFFFF, #c8a86b); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+    .mission-box { background: rgba(255, 255, 255, 0.05); border-left: 4px solid #c8a86b; padding: 28px; border-radius: 20px; margin: 20px 0; }
+    .mission-box p { font-size: 16px; line-height: 1.7; color: #ddd; }
+    .mission-box strong { color: #c8a86b; }
+
+    /* SECURITY BADGE */
+    .security-badge { background: rgba(200, 68, 68, 0.15); border-left: 4px solid #e74c3c; padding: 16px 20px; border-radius: 16px; margin: 15px 0; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .security-badge i { font-size: 28px; color: #e74c3c; }
+    .security-badge span { font-size: 14px; font-weight: 600; color: #ffaa88; }
+
+    /* LIVE CLOCKS */
+    .live-clocks { background: rgba(0, 0, 0, 0.4); border-radius: 24px; padding: 20px; margin: 20px 0; border: 1px solid rgba(200, 168, 107, 0.3); text-align: center; }
+    .clocks-title { font-size: 18px; font-weight: 600; color: #c8a86b; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .clock-container { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+    .clock-card { background: rgba(0, 0, 0, 0.5); border-radius: 20px; padding: 15px 25px; min-width: 160px; text-align: center; border: 1px solid rgba(200, 168, 107, 0.2); }
+    .clock-card .time { font-size: 28px; font-weight: 700; font-family: monospace; }
+    .clock-card .date { font-size: 11px; color: #aaa; margin-top: 5px; }
+
+    /* LIVE FLIGHTS */
+    .flights-section { background: rgba(0, 0, 0, 0.4); border-radius: 24px; padding: 20px; margin: 20px 0; border: 1px solid rgba(200, 168, 107, 0.3); }
+    .flights-title { font-size: 18px; font-weight: 600; color: #c8a86b; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .flights-table { overflow-x: auto; }
+    .flights-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .flights-table th, .flights-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .flights-table th { color: #c8a86b; }
+    .flight-status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .status-landed { background: #2ecc71; color: #fff; }
+    .status-on-time { background: #3498db; color: #fff; }
+    .status-delayed { background: #e74c3c; color: #fff; }
+    .status-arriving { background: #f39c12; color: #fff; }
+
+    /* LIVE CURRENCY RATES */
+    .currency-section { background: rgba(0, 0, 0, 0.4); border-radius: 24px; padding: 20px; margin: 20px 0; border: 1px solid rgba(200, 168, 107, 0.3); }
+    .currency-title { font-size: 18px; font-weight: 600; color: #c8a86b; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .currency-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .currency-card { background: rgba(0, 0, 0, 0.5); border-radius: 16px; padding: 12px 20px; min-width: 140px; text-align: center; }
+    .currency-card .pair { font-weight: 600; color: #c8a86b; margin-bottom: 5px; }
+    .currency-card .rate { font-size: 18px; font-weight: 700; font-family: monospace; }
+    .currency-card .change { font-size: 12px; margin-top: 3px; }
+    .change-up { color: #2ecc71; }
+    .change-down { color: #e74c3c; }
+
+    /* TRAVEL HUB */
+    .travel-hub { background: rgba(20, 26, 36, 0.5); border-radius: 28px; padding: 30px; margin-top: 30px; border: 1px solid rgba(200, 168, 107, 0.25); }
+    .hub-title { font-size: 24px; font-weight: 700; color: #c8a86b; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(200,168,107,0.3); padding-bottom: 12px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .hub-card { background: rgba(0, 0, 0, 0.3); border-radius: 20px; padding: 18px; transition: transform 0.2s; }
+    .hub-card:hover { transform: translateY(-4px); background: rgba(0, 0, 0, 0.5); }
+    .hub-card h4 { font-size: 18px; font-weight: 700; color: #c8a86b; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .hub-card ul { list-style: none; }
+    .hub-card li { padding: 6px 0; font-size: 13px; color: #ccc; display: flex; align-items: center; gap: 8px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+    .hub-card li i { width: 20px; color: #c8a86b; }
+    .tourism-link { color: #c8a86b; text-decoration: none; font-size: 12px; font-weight: 500; margin-left: 5px; }
+    .tourism-link:hover { text-decoration: underline; }
+
+    .section-title { text-align: center; font-size: 36px; font-weight: 700; margin: 60px 0 40px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px; }
+    .service-card { background: rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 25px; text-align: center; transition: transform 0.3s; border: 1px solid rgba(200, 168, 107, 0.2); }
+    .service-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.08); }
+    .service-img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
+    .service-icon { width: 65px; height: 65px; background: rgba(200, 168, 107, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
+    .service-icon i { font-size: 28px; color: #c8a86b; }
+    .service-tag { background: rgba(200, 168, 107, 0.2); padding: 5px 12px; border-radius: 30px; font-size: 12px; color: #c8a86b; display: inline-block; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin: 40px 0 60px; }
+    .gallery-item { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; aspect-ratio: 4/3; border: 1px solid rgba(200,168,107,0.3); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 20px; text-align: center; backdrop-filter: blur(4px); }
+    .gallery-overlay span { background: rgba(200,168,107,0.8); padding: 4px 12px; border-radius: 30px; font-size: 0.8rem; }
+
+    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1500; align-items: center; justify-content: center; cursor: pointer; }
+    .lightbox img { max-width: 90%; max-height: 85%; border-radius: 20px; border: 2px solid #c8a86b; }
+    .close-lightbox { position: absolute; top: 30px; right: 40px; font-size: 48px; color: #c8a86b; cursor: pointer; }
+
+    .cta-section { background: linear-gradient(135deg, #0f141c, #080b10); border-radius: 40px; padding: 50px; text-align: center; margin: 40px 0 60px; border: 1px solid rgba(200, 168, 107, 0.3); }
+    .cta-section h2 { font-size: 32px; margin-bottom: 15px; }
+    .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 25px; }
+    .btn-primary { background: #c8a86b; border: none; padding: 12px 30px; border-radius: 50px; font-weight: 700; cursor: pointer; }
+    .btn-wa { background: #25D366; border: none; padding: 12px 30px; border-radius: 50px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+    .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; padding: 12px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; z-index: 999; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+    /* STOCK TICKER */
+    .stock-ticker { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); border-top: 1px solid #c8a86b; padding: 8px 0; z-index: 1001; overflow: hidden; white-space: nowrap; font-family: monospace; font-size: 13px; }
+    .ticker-content { display: inline-block; animation: scrollTicker 45s linear infinite; padding-left: 100%; }
+    .ticker-item { display: inline-block; margin-right: 40px; color: #ddd; }
+    .ticker-item .up { color: #2ecc71; }
+    .ticker-item .down { color: #e74c3c; }
+    @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 1100; }
+    .modal-content { background: #141a24; border-radius: 28px; max-width: 450px; width: 90%; padding: 30px; position: relative; border: 1px solid rgba(200,168,107,0.4); }
+    .close-modal { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #aaa; }
+    .close-modal:hover { color: #c8a86b; }
+    .modal-content input, .modal-content select { width: 100%; padding: 12px; margin: 10px 0; background: #1e2632; border: 1px solid #2a3340; border-radius: 25px; color: white; }
+    .submit-btn { background: #c8a86b; width: 100%; padding: 12px; border-radius: 40px; font-weight: bold; border: none; margin-top: 15px; cursor: pointer; }
+    footer { background: #030507; padding: 30px; text-align: center; border-top: 1px solid rgba(200,168,107,0.2); margin-bottom: 45px; }
+
+    @media (max-width: 950px) { .hero-content h1 { font-size: 46px; white-space: normal; text-align: center; } .logo-name { font-size: 28px; } }
+    @media (max-width: 768px) { .hero-content h1 { font-size: 36px; } .nav-inner { flex-direction: column; text-align: center; } .clock-card .time { font-size: 22px; } }
+  </style>
+</head>
+<body>
+
+<div id="landingOverlay" class="landing-overlay">
+  <div class="bus-animation"><div class="bus-card"><i class="fas fa-bus"></i><span>Collen Shongwe Transport</span><i class="fas fa-shield-alt" style="color:#c8a86b;"></i></div></div>
+  <div class="landing-content"><div class="landing-logo"><div class="logo-name">Collen Shongwe</div><div class="logo-sub">TRANSPORT HIRE</div><div class="logo-tagline">see the world · safe & reliable</div></div><h1 class="landing-title">Your Journey, Our Promise</h1><p class="landing-text">Safe, reliable, and secure shuttle services across South Africa.<br>Airport transfers • Long distance • Corporate trips • Community outings</p><button id="enterAppBtn" class="enter-btn">Enter Website <i class="fas fa-arrow-right"></i></button></div>
+</div>
+
+<div id="mainApp" class="main-app">
+  <nav class="navbar"><div class="container nav-inner"><div class="logo"><div class="logo-name">Collen Shongwe</div><div class="logo-sub">TRANSPORT HIRE</div><div class="logo-tagline">see the world</div></div><ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#" id="openModalBtn" class="btn-book">Book Now</a></li><li><a href="#" id="contactBtn">Contact</a></li></ul></div></nav>
+
+  <section class="hero" id="home"><div class="container"><div class="hero-content"><h1>Your journey, our promise.</h1><div class="mission-box"><p><i class="fas fa-quote-left" style="color:#c8a86b; margin-right:10px;"></i> <strong>Your safety is our responsibility.</strong> Collen Shongwe Transport Hire is dedicated to providing <strong>safe, reliable, and secure</strong> shuttle services across South Africa. Whether traveling from the airport, long-distance journeys with <strong>door-to-door drop-off</strong>, corporate trips, or community outings — <strong>we are reliable.</strong></p></div>
+
+  <div class="security-badge"><i class="fas fa-shield-alt"></i><div><span>🔫 MAXIMUM SECURITY PROTOCOL</span><p>✓ Fully trained professional drivers<br>✓ Licensed to carry firearms at all times<br>✓ Specialized in close protection & executive security</p></div></div>
+
+  <!-- LIVE WORLD CLOCKS -->
+  <div class="live-clocks"><div class="clocks-title"><i class="fas fa-globe-americas"></i> LIVE WORLD CLOCKS <i class="fas fa-clock"></i></div><div class="clock-container"><div class="clock-card"><h4>🇿🇦 AFRICA (JHB)</h4><div class="time" id="africaTime">--:--:--</div><div class="date" id="africaDate">--</div></div><div class="clock-card"><h4>🇬🇧 EUROPE (LON)</h4><div class="time" id="europeTime">--:--:--</div><div class="date" id="europeDate">--</div></div><div class="clock-card"><h4>🇺🇸 AMERICAS (NYC)</h4><div class="time" id="americasTime">--:--:--</div><div class="date" id="americasDate">--</div></div></div></div>
+
+  <!-- LIVE INTERNATIONAL FLIGHTS -->
+  <div class="flights-section"><div class="flights-title"><i class="fas fa-plane-arrival"></i> LIVE INTERNATIONAL FLIGHTS ARRIVING IN SA <i class="fas fa-clock"></i></div><div class="flights-table"><table id="flightsTable"><thead><tr><th>Airline</th><th>Flight</th><th>From</th><th>Arriving At</th><th>Status</th></tr></thead><tbody id="flightsBody"></tbody></table></div></div>
+
+  <!-- LIVE CURRENCY EXCHANGE RATES -->
+  <div class="currency-section"><div class="currency-title"><i class="fas fa-exchange-alt"></i> LIVE CURRENCY EXCHANGE RATES <i class="fas fa-chart-line"></i></div><div class="currency-grid" id="currencyGrid"></div></div>
+
+  <!-- SOUTH AFRICA TRAVEL HUB -->
+  <div class="travel-hub"><div class="hub-title"><i class="fas fa-map-marked-alt"></i> South Africa Travel Hub <i class="fas fa-route"></i></div><div class="hub-grid">
+    <div class="hub-card"><h4><i class="fas fa-city"></i> Major Cities & Tourism</h4><ul><li><i class="fas fa-location-dot"></i> Cape Town – Table Mountain, Robben Island <a href="https://www.capetown.travel" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Johannesburg – Apartheid Museum, Soweto <a href="https://www.joburgtourism.com" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Durban – uShaka Marine, Golden Mile <a href="https://www.durbanexperience.co.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Pretoria – Union Buildings, Jacaranda City <a href="https://www.tshwane.gov.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Port Elizabeth (Gqeberha) – Addo Elephant Park <a href="https://www.nelsonmandelabay.gov.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Bloemfontein – Naval Hill <a href="https://www.bloemfontein.co.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Nelspruit – Kruger National Park <a href="https://www.krugerpark.co.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Polokwane – Game Reserve <a href="https://www.polokwane.gov.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> Kimberley – The Big Hole <a href="https://www.kimberley.co.za" target="_blank" class="tourism-link">Visit Site →</a></li><li><i class="fas fa-location-dot"></i> East London – Coast & Aquarium <a href="https://www.eastlondon.org.za" target="_blank" class="tourism-link">Visit Site →</a></li></ul></div>
+
+    <div class="hub-card"><h4><i class="fas fa-plane"></i> All Major Airports in SA</h4><ul><li><i class="fas fa-plane-departure"></i> O.R. Tambo International (JNB) – Johannesburg</li><li><i class="fas fa-plane-departure"></i> Cape Town International (CPT) – Cape Town</li><li><i class="fas fa-plane-departure"></i> King Shaka International (DUR) – Durban</li><li><i class="fas fa-plane-departure"></i> Lanseria International (HLA) – Johannesburg</li><li><i class="fas fa-plane-departure"></i> Port Elizabeth (PLZ) – Gqeberha</li><li><i class="fas fa-plane-departure"></i> Bram Fischer (BFN) – Bloemfontein</li><li><i class="fas fa-plane-departure"></i> Kruger Mpumalanga (MQP) – Nelspruit</li><li><i class="fas fa-plane-departure"></i> East London (ELS) – East London</li><li><i class="fas fa-plane-departure"></i> George (GRJ) – Garden Route</li><li><i class="fas fa-plane-departure"></i> Kimberley (KIM) – Kimberley</li><li><i class="fas fa-plane-departure"></i> Upington (UTN) – Upington</li><li><i class="fas fa-plane-departure"></i> Hoedspruit (HDS) – Kruger access</li></ul></div>
+
+    <div class="hub-card"><h4><i class="fas fa-road"></i> Major Routes & Highways</h4><ul><li><i class="fas fa-motorcycle"></i> N1 – Cape Town → Johannesburg → Zimbabwe</li><li><i class="fas fa-motorcycle"></i> N2 – Cape Town → Port Elizabeth → Durban</li><li><i class="fas fa-motorcycle"></i> N3 – Johannesburg → Durban (Freight Corridor)</li><li><i class="fas fa-motorcycle"></i> N4 – Pretoria → Maputo & Botswana</li><li><i class="fas fa-motorcycle"></i> N12 – George → Kimberley → JHB (Diamond Route)</li><li><i class="fas fa-motorcycle"></i> Garden Route (N2) – Tsitsikamma, Knysna, Plett</li><li><i class="fas fa-motorcycle"></i> R21 / R24 – OR Tambo Access Highways</li></ul></div>
+
+    <div class="hub-card"><h4><i class="fas fa-chart-line"></i> Stock Exchanges & Forex</h4><ul><li><i class="fas fa-arrow-right"></i> <a href="https://www.jse.co.za" target="_blank" class="tourism-link">Johannesburg Stock Exchange (JSE)</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.nyse.com" target="_blank" class="tourism-link">New York Stock Exchange (NYSE)</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.londonstockexchange.com" target="_blank" class="tourism-link">London Stock Exchange (LSE)</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.nasdaq.com" target="_blank" class="tourism-link">NASDAQ</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.xe.com" target="_blank" class="tourism-link">XE Currency Converter</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.oanda.com" target="_blank" class="tourism-link">OANDA Forex Rates</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.resbank.co.za" target="_blank" class="tourism-link">SARB Exchange Rates</a></li><li><i class="fas fa-arrow-right"></i> <a href="https://www.bloomberg.com/markets/currencies" target="_blank" class="tourism-link">Bloomberg Currency</a></li></ul></div>
+  </div></div></div></div></section>
+
+  <div class="container" id="services"><div class="section-title">Our Specialized Trips</div><div class="services-grid"><div class="service-card"><img class="service-img" src="https://images.pexels.com/photos/1252500/pexels-photo-1252500.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Airport"><div class="service-icon"><i class="fas fa-plane-arrival"></i></div><h3>Airport Transfer</h3><p>Safe, punctual shuttle with flight tracking.</p><span class="service-tag">✈️ Priority</span></div><div class="service-card"><img class="service-img" src="https://images.pexels.com/photos/3151514/pexels-photo-3151514.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Long distance"><div class="service-icon"><i class="fas fa-road"></i></div><h3>Long Distance</h3><p>Door-to-door comfort across provinces.</p><span class="service-tag">🚪 Door to Door</span></div><div class="service-card"><img class="service-img" src="https://images.pexels.com/photos/3184454/pexels-photo-3184454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Corporate"><div class="service-icon"><i class="fas fa-briefcase"></i></div><h3>Corporate Trips</h3><p>Executive shuttles & team events.</p><span class="service-tag">👔 Business Class</span></div><div class="service-card"><img class="service-img" src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Community"><div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Community Outings</h3><p>Affordable group rates with safety focus.</p><span class="service-tag">🤝 Together</span></div></div></div>
+
+  <div class="container" id="gallery"><div class="section-title">Explore South Africa With Us</div><div class="gallery-grid"><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cape Town"><div class="gallery-overlay"><span>🌆 Cape Town</span></div></div><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Johannesburg"><div class="gallery-overlay"><span>🏙️ Johannesburg</span></div></div><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/1195629/pexels-photo-1195629.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Durban"><div class="gallery-overlay"><span>🌊 Durban</span></div></div><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/1615689/pexels-photo-1615689.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pretoria"><div class="gallery-overlay"><span>🌸 Pretoria</span></div></div><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/2193304/pexels-photo-2193304.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Garden Route"><div class="gallery-overlay"><span>🌿 Garden Route</span></div></div><div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.pexels.com/photos/1104698/pexels-photo-1104698.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Soweto"><div class="gallery-overlay"><span>🌅 Soweto</span></div></div></div></div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()"><span class="close-lightbox">&times;</span><img id="lightbox-img" src=""></div>
+
+  <div class="container"><div class="cta-section"><h2><i class="fab fa-whatsapp"></i> Chat with us on WhatsApp</h2><p>Instant replies · Quick quotes · Book your ride in seconds</p><div class="cta-buttons"><button class="btn-primary" id="heroBookBtn"><i class="fas fa-calendar-check"></i> Request a quote</button><button class="btn-wa" id="whatsappHeroBtn"><i class="fab fa-whatsapp"></i> WhatsApp 078 868 2541</button></div></div></div>
+
+  <footer><div class="container"><p><i class="fas fa-shield-alt"></i> Collen Shongwe Transport Hire — Safe, Reliable, Secure</p><p>📍 Operating across South Africa | Airport • Long Distance • Corporate • Community</p><p>📞 WhatsApp: 078 868 2541 | Call: +27 78 868 2541</p><p>© 2025 | Your journey, our promise — Your safety is our responsibility and we are reliable</p></div></footer>
+
+  <div id="whatsappFloatBtn" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span>Chat with us</span></div>
+
+  <div id="bookingModal" class="modal"><div class="modal-content"><span class="close-modal" id="closeModalBtn">&times;</span><h3><i class="fas fa-car-side"></i> Quick Travel Request</h3><p>We'll respond within 30 minutes via WhatsApp</p><form id="bookingForm"><input type="text" placeholder="Full name" id="userName" required><input type="tel" placeholder="Phone number" id="userPhone" required><select id="tripType"><option value="Airport Transfer">Airport → Destination</option><option value="Long Distance">Long distance door-to-door</option><option value="Corporate Trip">Corporate team trip</option><option value="Community Outing">Community outing</option></select><input type="text" placeholder="Pickup location" id="pickupLoc"><button type="submit" class="submit-btn">Send via WhatsApp <i class="fab fa-whatsapp"></i></button></form></div></div>
+
+  <div class="stock-ticker"><div class="ticker-content" id="tickerContent"></div></div>
+</div>
+
+<script>
+  const landingOverlay = document.getElementById('landingOverlay'), mainApp = document.getElementById('mainApp'), enterBtn = document.getElementById('enterAppBtn');
+  enterBtn.addEventListener('click', () => { landingOverlay.style.opacity = '0'; landingOverlay.style.visibility = 'hidden'; setTimeout(() => { landingOverlay.style.display = 'none'; mainApp.classList.add('visible'); document.body.style.overflow = 'auto'; }, 800); });
+
+  const WA_NUMBER = '27788682541';
+  function openWhatsApp(msg) { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank'); }
+  document.getElementById('whatsappHeroBtn')?.addEventListener('click', () => openWhatsApp("Hello Collen Shongwe Transport! I'm interested in your shuttle services."));
+  document.getElementById('whatsappFloatBtn')?.addEventListener('click', () => openWhatsApp("Hello Collen Shongwe Transport! I'm interested in your shuttle services."));
+
+  // LIVE CLOCKS
+  function updateClocks() {
+    const now = new Date();
+    document.getElementById('africaTime').innerText = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Johannesburg" })).toLocaleTimeString('en-GB');
+    document.getElementById('africaDate').innerText = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Johannesburg" })).toLocaleDateString('en-GB');
+    document.getElementById('europeTime').innerText = new Date(now.toLocaleString("en-US", { timeZone: "Europe/London" })).toLocaleTimeString('en-GB');
+    document.getElementById('europeDate').innerText = new Date(now.toLocaleString("en-US", { timeZone: "Europe/London" })).toLocaleDateString('en-GB');
+    document.getElementById('americasTime').innerText = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).toLocaleTimeString('en-GB');
+    document.getElementById('americasDate').innerText = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).toLocaleDateString('en-GB');
+  }
+  updateClocks(); setInterval(updateClocks, 1000);
+
+  // LIVE FLIGHTS
+  const flightsData = [
+    { airline: "British Airways", flight: "BA55", from: "London (LHR)", airport: "Cape Town (CPT)", status: "on-time" },
+    { airline: "Delta Air Lines", flight: "DL215", from: "Atlanta (ATL)", airport: "Johannesburg (JNB)", status: "on-time" },
+    { airline: "Emirates", flight: "EK761", from: "Dubai (DXB)", airport: "Johannesburg (JNB)", status: "landed" },
+    { airline: "Qatar Airways", flight: "QR1377", from: "Doha (DOH)", airport: "Cape Town (CPT)", status: "arriving" },
+    { airline: "KLM", flight: "KL591", from: "Amsterdam (AMS)", airport: "Johannesburg (JNB)", status: "on-time" },
+    { airline: "Lufthansa", flight: "LH572", from: "Frankfurt (FRA)", airport: "Cape Town (CPT)", status: "delayed" },
+    { airline: "Air France", flight: "AF990", from: "Paris (CDG)", airport: "Johannesburg (JNB)", status: "on-time" },
+    { airline: "Ethiopian Airlines", flight: "ET809", from: "Addis Ababa (ADD)", airport: "Durban (DUR)", status: "on-time" },
+    { airline: "Turkish Airlines", flight: "TK42", from: "Istanbul (IST)", airport: "Cape Town (CPT)", status: "arriving" },
+    { airline: "Singapore Airlines", flight: "SQ478", from: "Singapore (SIN)", airport: "Johannesburg (JNB)", status: "on-time" },
+    { airline: "Virgin Atlantic", flight: "VS449", from: "London (LHR)", airport: "Johannesburg (JNB)", status: "landed" },
+    { airline: "Air Mauritius", flight: "MK851", from: "Mauritius (MRU)", airport: "Johannesburg (JNB)", status: "on-time" }
+  ];
+  function getStatusClass(s) { return { landed: 'status-landed', 'on-time': 'status-on-time', delayed: 'status-delayed', arriving: 'status-arriving' }[s] || 'status-on-time'; }
+  function getStatusText(s) { return { landed: 'LANDED', 'on-time': 'ON TIME', delayed: 'DELAYED', arriving: 'ARRIVING' }[s] || 'ON TIME'; }
+  function updateFlights() { const tbody = document.getElementById('flightsBody'); tbody.innerHTML = ''; [...flightsData].sort(() => Math.random() - 0.5).slice(0, 10).forEach(f => { const r = tbody.insertRow(); r.insertCell(0).innerText = f.airline; r.insertCell(1).innerText = f.flight; r.insertCell(2).innerText = f.from; r.insertCell(3).innerText = f.airport; r.insertCell(4).innerHTML = `<span class="flight-status ${getStatusClass(f.status)}">${getStatusText(f.status)}</span>`; }); }
+  updateFlights(); setInterval(updateFlights, 15000);
+
+  // LIVE CURRENCY RATES (Simulated with realistic updates)
+  let currencyRates = [
+    { pair: "USD/ZAR", rate: 18.42, change: 0.15 },
+    { pair: "EUR/ZAR", rate: 19.87, change: -0.08 },
+    { pair: "GBP/ZAR", rate: 23.15, change: 0.22 },
+    { pair: "EUR/USD", rate: 1.0785, change: -0.12 },
+    { pair: "GBP/USD", rate: 1.2560, change: 0.18 }
+  ];
+  function updateCurrencyDisplay() {
+    const grid = document.getElementById('currencyGrid');
+    grid.innerHTML = '';
+    currencyRates.forEach(c => {
+      const card = document.createElement('div'); card.className = 'currency-card';
+      const changeClass = c.change >= 0 ? 'change-up' : 'change-down';
+      const arrow = c.change >= 0 ? '▲' : '▼';
+      card.innerHTML = `<div class="pair">${c.pair}</div><div class="rate">${c.rate.toFixed(4)}</div><div class="change ${changeClass}">${arrow} ${Math.abs(c.change).toFixed(2)}%</div>`;
+      grid.appendChild(card);
+    });
+  }
+  function simulateCurrencyChanges() {
+    currencyRates = currencyRates.map(c => {
+      let change = (Math.random() * 0.4 - 0.2);
+      let newRate = c.rate * (1 + change / 100);
+      return { ...c, rate: newRate, change: change };
+    });
+    updateCurrencyDisplay();
+  }
+  updateCurrencyDisplay();
+  setInterval(simulateCurrencyChanges, 10000);
+
+  // STOCK TICKER
+  const stocks = [{ name: "JSE Top40", price: 78452, change: "+1.2%", trend: "up" }, { name: "NYSE (DOW)", price: 39876, change: "+0.3%", trend: "up" }, { name: "NASDAQ", price: 17654, change: "-0.5%", trend: "down" }, { name: "LSE FTSE100", price: 8234, change: "+0.7%", trend: "up" }, { name: "DAX", price: 18543, change: "-0.2%", trend: "down" }, { name: "Nikkei 225", price: 39234, change: "+1.1%", trend: "up" }, { name: "ZAR/USD", price: 18.42, change: "-0.3%", trend: "down" }, { name: "Gold", price: 2350, change: "+0.6%", trend: "up" }];
+  function buildTicker() { let html = ''; stocks.forEach(s => { let cls = s.trend === 'up' ? 'up' : 'down'; let arr = s.trend === 'up' ? '▲' : '▼'; html += `<span class="ticker-item">📊 ${s.name}: ${typeof s.price === 'number' ? s.price.toLocaleString() : s.price} <span class="${cls}">${arr} ${s.change}</span></span>`; }); html += `<span class="ticker-item">💱 EUR/USD: 1.0785 ▲ +0.12%</span><span class="ticker-item">💰 BTC: $63,245 ▲ +2.3%</span>`; document.getElementById('tickerContent').innerHTML = html; }
+  buildTicker(); setInterval(() => { stocks.forEach(s => { let ch = (Math.random() * 2 - 1).toFixed(1); s.change = (ch > 0 ? '+' : '') + ch + '%'; s.trend = ch > 0.1 ? 'up' : (ch < -0.1 ? 'down' : 'steady'); if (typeof s.price === 'number') s.price = Math.max(0, s.price + (parseFloat(s.change) / 100) * s.price); }); buildTicker(); }, 10000);
+
+  // MODAL
+  const modal = document.getElementById('bookingModal');
+  const openModal = () => { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; };
+  const closeModal = () => { modal.style.display = 'none'; document.body.style.overflow = ''; };
+  document.getElementById('openModalBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+  document.getElementById('heroBookBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+  document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.getElementById('contactBtn')?.addEventListener('click', (e) => { e.preventDefault(); alert("📞 Call / WhatsApp: +27 78 868 2541\n✉️ Email: info@collenshongwe.co.za"); });
+  document.getElementById('bookingForm')?.addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('userName').value.trim(); const phone = document.getElementById('userPhone').value.trim(); const trip = document.getElementById('tripType').value; const pickup = document.getElementById('pickupLoc').value.trim() || 'your location'; if (!name || !phone) { alert("Please enter name and phone."); return; } openWhatsApp(`Hello! My name is ${name}. I need a ${trip} from ${pickup}. My phone: ${phone}.`); closeModal(); e.target.reset(); });
+  function openLightbox(el) { document.getElementById('lightbox-img').src = el.querySelector('img').src; document.getElementById('lightbox').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; document.body.style.overflow = ''; }
+  window.openLightbox = openLightbox; window.closeLightbox = closeLightbox;
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { const h = this.getAttribute('href'); if (h && h !== '#') { const t = document.querySelector(h); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }); });
+</script>
+</body>
+</html>
