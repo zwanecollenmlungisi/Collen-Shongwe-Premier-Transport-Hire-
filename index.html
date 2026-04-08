@@ -284,7 +284,7 @@
   document.getElementById('heroBookBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
   document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
   window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-  document.getElementById('contactBtn')?.addEventListener('click', (e) => { e.preventDefault(); alert("📞 Call / WhatsApp: +27 78 868 2541\n✉️ Email: info@collenshongwe.co.za"); });
+  document.getElementById('contactBtn')?.addEventListener('click', (e) => { e.preventDefault(); alert("📞 Call +27 608057334 / WhatsApp: +27 78 868 2541\n✉️ Email: collenshongwetransport@gmail.com"); });
   document.getElementById('bookingForm')?.addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('userName').value.trim(); const phone = document.getElementById('userPhone').value.trim(); const trip = document.getElementById('tripType').value; const pickup = document.getElementById('pickupLoc').value.trim() || 'your location'; if (!name || !phone) { alert("Please enter name and phone."); return; } openWhatsApp(`Hello! My name is ${name}. I need a ${trip} from ${pickup}. My phone: ${phone}.`); closeModal(); e.target.reset(); });
   function openLightbox(el) { document.getElementById('lightbox-img').src = el.querySelector('img').src; document.getElementById('lightbox').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
   function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; document.body.style.overflow = ''; }
